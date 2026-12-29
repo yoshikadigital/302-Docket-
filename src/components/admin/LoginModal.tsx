@@ -1,0 +1,112 @@
+import React, { useState } from 'react';
+import { X, Lock, Shield, KeyRound, AlertTriangle } from 'lucide-react';
+import { useAuth } from '../../context/AuthContext.tsx';
+
+interface LoginModalProps {
+  isOpen: boolean;
+  onClose: () => void;
+  onSuccess: () => void;
+}
+
+export const LoginModal: React.FC<LoginModalProps> = ({ isOpen, onClose, onSuccess }) => {
+  const { login } = useAuth();
+  const [username, setUsername] = useState('');
+  const [password, setPassword] = useState('');
+  const [error, setError] = useState<string | null>(null);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+
+  if (!isOpen) return null;
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setError(null);
+    setIsSubmitting(true);
+
+    const result = await login(username, password);
+    setIsSubmitting(false);
+
+    if (result.success) {
+      onSuccess();
+      onClose();
+    } else {
+      setError(result.error || 'Authentication rejected by security policy.');
+    }
+  };
+
+  return (
+    <div className="fixed inset-0 z-50 bg-black/90 backdrop-blur-sm flex items-center justify-center p-4">
+      <div className="retro-window max-w-md w-full p-6 relative shadow-2xl">
+        <div className="retro-window-header active mb-4">
+          <div className="flex items-center space-x-2 text-xs font-pixel text-zinc-300">
+            <Shield className="w-3.5 h-3.5 text-red-500" />
+            <span>INVESTIGATOR_GATEWAY.SEC</span>
+          </div>
+          <button
+            onClick={() => {
+              onClose();
+            }}
+            className="retro-btn retro-btn-red text-xs px-2"
+          >
+            [X]
+          </button>
+        </div>
+
+        <h2 className="text-lg font-bold font-editorial text-zinc-100 mb-1">
+          Investigator Terminal Access
+        </h2>
+        <p className="text-xs font-tech text-zinc-400 mb-4">
+          Restricted administrative gateway. Server-side session verification enforced.
+        </p>
+
+        {error && (
+          <div className="mb-4 p-2.5 bg-red-950/80 border border-red-800 text-red-200 text-xs font-tech flex items-start space-x-2">
+            <AlertTriangle className="w-4 h-4 shrink-0 text-red-400 mt-0.5" />
+            <span>{error}</span>
+          </div>
+        )}
+
+        <form onSubmit={handleSubmit} className="space-y-3 font-tech text-xs">
+          <div>
+            <label className="block text-zinc-400 font-pixel text-[10px] uppercase mb-1">
+              AGENT IDENTIFIER / USERNAME
+            </label>
+            <input
+              type="text"
+              required
+              value={username}
+              onChange={(e) => setUsername(e.target.value)}
+              placeholder="Enter clearance identifier..."
+              autoFocus
+              className="w-full bg-[#080a0c] border border-[#2d333b] p-2 text-zinc-100 font-terminal text-base focus:outline-none focus:border-red-600"
+            />
+          </div>
+
+          <div>
+            <label className="block text-zinc-400 font-pixel text-[10px] uppercase mb-1">
+              SECURITY CLEARANCE PASSWORD
+            </label>
+            <input
+              type="password"
+              required
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              placeholder="••••••••"
+              className="w-full bg-[#080a0c] border border-[#2d333b] p-2 text-zinc-100 font-terminal text-base focus:outline-none focus:border-red-600"
+            />
+          </div>
+
+          <div className="pt-2">
+            <button
+              type="submit"
+              disabled={isSubmitting}
+              className="retro-btn retro-btn-red w-full py-2 font-pixel text-xs flex items-center justify-center space-x-2"
+            >
+              <KeyRound className="w-3.5 h-3.5" />
+              <span>{isSubmitting ? 'VERIFYING CREDENTIALS...' : 'AUTHENTICATE ACCESS'}</span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  );
+};
