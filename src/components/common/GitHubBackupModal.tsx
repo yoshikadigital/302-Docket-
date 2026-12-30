@@ -109,7 +109,7 @@ export const GitHubBackupModal: React.FC<GitHubBackupModalProps> = ({
       onMouseDown={(e) => e.stopPropagation()}
       className="fixed inset-0 z-[10000] bg-black/85 backdrop-blur-sm flex items-center justify-center p-4"
     >
-      <div className="retro-window bg-[#0a0e13] border-2 border-emerald-600 max-w-xl w-full p-5 sm:p-6 space-y-4 shadow-2xl max-h-[92vh] overflow-y-auto font-mono text-xs text-zinc-200">
+      <div className="retro-window bg-[#0a0e13] border-2 border-emerald-600 max-w-xl w-full p-5 sm:p-6 space-y-4 shadow-2xl max-h-[92dvh] overflow-y-auto font-mono text-xs text-zinc-200">
         {/* Header */}
         <div className="flex items-center justify-between border-b border-zinc-800 pb-3">
           <div className="flex items-center space-x-2 text-emerald-400 font-pixel text-xs">

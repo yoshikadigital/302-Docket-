@@ -35,7 +35,7 @@ export const GeographicalReconView: React.FC<GeographicalReconViewProps> = ({ on
   return (
     <div className="flex flex-col md:flex-row h-full bg-[#080b0f] text-zinc-300 font-tech select-none overflow-hidden">
       {/* Left Sidebar: Location Index */}
-      <div className="w-full md:w-80 bg-[#0e1218] border-b md:border-b-0 md:border-r border-[#262c36] flex flex-col">
+      <div className="w-full md:w-80 max-h-[34%] md:max-h-none shrink-0 md:shrink bg-[#0e1218] border-b md:border-b-0 md:border-r border-[#262c36] flex flex-col">
         <div className="p-3 border-b border-[#262c36] flex items-center justify-between">
           <div className="flex items-center space-x-1.5 text-xs font-mono text-phosphor">
             <Compass className="w-4 h-4 text-emerald-400" />
@@ -97,7 +97,7 @@ export const GeographicalReconView: React.FC<GeographicalReconViewProps> = ({ on
       </div>
 
       {/* Main Geographical Radar Surface */}
-      <div className="flex-1 flex flex-col overflow-hidden bg-[#040609] relative">
+      <div className="flex-1 min-h-[260px] flex flex-col overflow-hidden bg-[#040609] relative">
         {/* Radar Map Grid Background */}
         <div className="flex-1 relative overflow-hidden bg-[radial-gradient(#123020_1px,transparent_1px)] [background-size:20px_20px] p-4 sm:p-6 flex flex-col justify-between">
           {/* Circular Radar Sweep Overlay */}

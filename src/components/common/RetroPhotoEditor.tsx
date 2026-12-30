@@ -501,7 +501,7 @@ export const RetroPhotoEditor: React.FC<RetroPhotoEditorProps> = ({
       onMouseDown={(e) => e.stopPropagation()}
       className="fixed inset-0 z-[10000] bg-black/90 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5"
     >
-      <div className="retro-window bg-[#0a0d12] border-2 border-amber-500 max-w-6xl w-full max-h-[94vh] flex flex-col overflow-hidden shadow-2xl">
+      <div className="retro-window bg-[#0a0d12] border-2 border-amber-500 max-w-6xl w-full max-h-[94dvh] flex flex-col overflow-hidden shadow-2xl">
         {/* Top Bar */}
         <div className="flex items-center justify-between px-4 py-3 bg-[#10151d] border-b border-zinc-800">
           <div className="flex items-center space-x-2.5">

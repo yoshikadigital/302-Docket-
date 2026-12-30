@@ -163,7 +163,7 @@ export const DocumentRoomViewer: React.FC<DocumentRoomViewerProps> = ({ onOpenCa
   return (
     <div className="flex flex-col md:flex-row h-full bg-[#0a0d11] text-zinc-300 font-tech select-none overflow-hidden">
       {/* Left Sidebar: Vintage Document Folder Tree */}
-      <div className="w-full md:w-80 bg-[#101318] border-b md:border-b-0 md:border-r border-[#262b35] flex flex-col">
+      <div className="w-full md:w-80 max-h-[38%] md:max-h-none shrink-0 md:shrink bg-[#101318] border-b md:border-b-0 md:border-r border-[#262b35] flex flex-col">
         {/* Title */}
         <div className="p-3 border-b border-[#262b35] flex items-center justify-between">
           <div className="flex items-center space-x-1.5 text-xs font-mono text-amber-400">
@@ -262,7 +262,7 @@ export const DocumentRoomViewer: React.FC<DocumentRoomViewerProps> = ({ onOpenCa
       </div>
 
       {/* Right Document Reading Viewer */}
-      <div className="flex-1 flex flex-col overflow-hidden bg-zinc-950">
+      <div className="flex-1 min-h-0 flex flex-col overflow-hidden bg-zinc-950">
         {/* Document Viewer Toolbar */}
         <div className="p-3 bg-[#13171f] border-b border-[#262b35] flex flex-wrap items-center justify-between gap-2 text-xs">
           <div className="flex items-center space-x-2">

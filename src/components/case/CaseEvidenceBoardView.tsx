@@ -610,7 +610,7 @@ export const CaseEvidenceBoardView: React.FC<CaseEvidenceBoardViewProps> = ({ ca
         ref={boardRef}
         onMouseMove={handleMouseMove}
         onMouseUp={() => handleMouseUp({} as any)}
-        className="retro-window relative min-h-[660px] h-[720px] w-full overflow-auto bg-[#06080a] select-none border-2 border-zinc-800"
+        className="retro-window relative min-h-[420px] sm:min-h-[660px] h-[65dvh] sm:h-[720px] w-full overflow-auto touch-pan-x touch-pan-y bg-[#06080a] select-none border-2 border-zinc-800"
         style={{
           backgroundImage:
             'radial-gradient(circle, #1a202c 1px, transparent 1px), linear-gradient(to right, #090c10 1px, transparent 1px)',

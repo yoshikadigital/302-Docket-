@@ -267,22 +267,22 @@ export const CaseMediaVaultView: React.FC<CaseMediaVaultViewProps> = ({ caseData
         </div>
 
         {/* Search & Filters */}
-        <div className="flex flex-wrap items-center gap-2">
-          <div className="relative">
+        <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
+          <div className="relative flex-1 sm:flex-initial min-w-[140px]">
             <Search className="w-3.5 h-3.5 absolute left-2.5 top-1/2 -translate-y-1/2 text-zinc-500" />
             <input
               type="text"
               placeholder="Search files..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="bg-black/70 border border-zinc-800 text-xs font-tech text-zinc-200 pl-8 pr-3 py-1.5 rounded focus:border-amber-600 focus:outline-none"
+              className="w-full sm:w-auto bg-black/70 border border-zinc-800 text-xs font-tech text-zinc-200 pl-8 pr-3 py-1.5 rounded focus:border-amber-600 focus:outline-none"
             />
           </div>
 
           <select
             value={filterType}
             onChange={(e) => setFilterType(e.target.value)}
-            className="bg-black/70 border border-zinc-800 text-xs font-tech text-zinc-300 px-2.5 py-1.5 rounded focus:border-amber-600 focus:outline-none"
+            className="w-full sm:w-auto bg-black/70 border border-zinc-800 text-xs font-tech text-zinc-300 px-2.5 py-1.5 rounded focus:border-amber-600 focus:outline-none"
           >
             <option value="all">ALL EXHIBITS ({mediaList.length})</option>
             <option value="document">PDF &amp; Archival Documents</option>
@@ -355,7 +355,7 @@ export const CaseMediaVaultView: React.FC<CaseMediaVaultViewProps> = ({ caseData
               CASE {caseData.caseNumber}
             </span>
           </div>
-          <div className="space-y-2 max-h-[580px] overflow-y-auto pr-1">
+          <div className="space-y-2 max-h-[260px] md:max-h-[580px] overflow-y-auto pr-1">
             {filteredMedia.map((m) => {
               const isSelected = selectedMedia?.id === m.id;
               const isPdf = isPdfMedia(m);

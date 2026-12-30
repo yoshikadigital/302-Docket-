@@ -212,9 +212,9 @@ function ArchiveApp() {
         backgroundColor: customization.backgroundColor,
         fontFamily: FONT_STYLE_MAP[customization.fontStyle]?.css || FONT_STYLE_MAP.tech.css,
       }}
-      className={`min-h-screen flex flex-col text-[#d1d5db] relative ${
-        crtEnabled ? 'crt-scanlines crt-vignette' : ''
-      }`}
+      className={`flex flex-col text-[#d1d5db] relative ${
+        currentView === 'home' ? 'h-[100dvh] overflow-hidden' : 'min-h-[100dvh]'
+      } ${crtEnabled ? 'crt-scanlines crt-vignette' : ''}`}
     >
       {/* 90s Startup Boot Sequence */}
       {!bootCompleted && (
@@ -235,7 +235,7 @@ function ArchiveApp() {
       />
 
       {/* Main Viewport */}
-      <main className="flex-1">
+      <main className={`flex-1 ${currentView === 'home' ? 'min-h-0 flex flex-col overflow-hidden' : ''}`}>
         {currentView === 'home' && (
           <RetroDesktopEnvironment
             cases={cases}
@@ -261,7 +261,7 @@ function ArchiveApp() {
         )}
 
         {currentView === 'case' && selectedCaseSlug && (
-          <div className="pb-16">
+          <div className="pb-24 sm:pb-16">
             <CaseDetail
               caseSlug={selectedCaseSlug}
               onBack={() => handleNavigate('home')}
@@ -271,7 +271,7 @@ function ArchiveApp() {
         )}
 
         {currentView === 'bookmarks' && (
-          <div className="pb-16">
+          <div className="pb-24 sm:pb-16">
             <BookmarksView
               onBack={() => handleNavigate('home')}
               onSelectCase={handleSelectCase}
@@ -280,7 +280,7 @@ function ArchiveApp() {
         )}
 
         {currentView === 'admin' && (
-          <div className="pb-16">
+          <div className="pb-24 sm:pb-16">
             <AdminDashboard onBackToArchive={() => handleNavigate('home')} />
           </div>
         )}

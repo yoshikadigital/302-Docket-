@@ -11,7 +11,7 @@ export const MethodologyModal: React.FC<MethodologyModalProps> = ({ isOpen, onCl
 
   return (
     <div className="fixed inset-0 z-50 bg-black/90 backdrop-blur-sm flex items-center justify-center p-4">
-      <div className="retro-window max-w-2xl w-full p-6 text-zinc-300 font-tech relative max-h-[90vh] overflow-y-auto shadow-2xl">
+      <div className="retro-window max-w-2xl w-full p-6 text-zinc-300 font-tech relative max-h-[90dvh] overflow-y-auto shadow-2xl">
         <div className="retro-window-header active mb-4">
           <div className="flex items-center space-x-2 text-xs font-pixel text-zinc-300">
             <Shield className="w-3.5 h-3.5 text-red-500" />

@@ -579,12 +579,12 @@ ${caseData.verdict.appealsAndRulings}`,
         </div>
 
         {/* Tab Buttons */}
-        <div className="flex items-center space-x-1 bg-zinc-950 p-1 border border-zinc-800 rounded text-xs font-mono">
+        <div className="flex items-center space-x-1 bg-zinc-950 p-1 border border-zinc-800 rounded text-xs font-mono overflow-x-auto mobile-scroll-tabs max-w-full">
           <button
             onClick={() => {
               setActiveTab('pinboard');
             }}
-            className={`px-2.5 py-1 rounded flex items-center space-x-1.5 transition-colors ${
+            className={`px-2.5 py-1.5 sm:py-1 rounded flex items-center space-x-1.5 transition-colors shrink-0 whitespace-nowrap ${
               activeTab === 'pinboard'
                 ? 'bg-zinc-800 text-phosphor border border-zinc-700 font-bold'
                 : 'text-zinc-400 hover:text-zinc-200'
@@ -598,7 +598,7 @@ ${caseData.verdict.appealsAndRulings}`,
             onClick={() => {
               setActiveTab('timeline');
             }}
-            className={`px-2.5 py-1 rounded flex items-center space-x-1.5 transition-colors ${
+            className={`px-2.5 py-1.5 sm:py-1 rounded flex items-center space-x-1.5 transition-colors shrink-0 whitespace-nowrap ${
               activeTab === 'timeline'
                 ? 'bg-zinc-800 text-blue-400 border border-zinc-700 font-bold'
                 : 'text-zinc-400 hover:text-zinc-200'
@@ -612,7 +612,7 @@ ${caseData.verdict.appealsAndRulings}`,
             onClick={() => {
               setActiveTab('documents');
             }}
-            className={`px-2.5 py-1 rounded flex items-center space-x-1.5 transition-colors ${
+            className={`px-2.5 py-1.5 sm:py-1 rounded flex items-center space-x-1.5 transition-colors shrink-0 whitespace-nowrap ${
               activeTab === 'documents'
                 ? 'bg-zinc-800 text-indigo-400 border border-zinc-700 font-bold'
                 : 'text-zinc-400 hover:text-zinc-200'
@@ -626,7 +626,7 @@ ${caseData.verdict.appealsAndRulings}`,
             onClick={() => {
               setActiveTab('interviews');
             }}
-            className={`px-2.5 py-1 rounded flex items-center space-x-1.5 transition-colors ${
+            className={`px-2.5 py-1.5 sm:py-1 rounded flex items-center space-x-1.5 transition-colors shrink-0 whitespace-nowrap ${
               activeTab === 'interviews'
                 ? 'bg-zinc-800 text-amber-400 border border-zinc-700 font-bold'
                 : 'text-zinc-400 hover:text-zinc-200'
@@ -640,7 +640,7 @@ ${caseData.verdict.appealsAndRulings}`,
             onClick={() => {
               setActiveTab('exercise');
             }}
-            className={`px-2.5 py-1 rounded flex items-center space-x-1.5 transition-colors ${
+            className={`px-2.5 py-1.5 sm:py-1 rounded flex items-center space-x-1.5 transition-colors shrink-0 whitespace-nowrap ${
               activeTab === 'exercise'
                 ? 'bg-zinc-800 text-emerald-400 border border-zinc-700 font-bold'
                 : 'text-zinc-400 hover:text-zinc-200'
@@ -658,7 +658,7 @@ ${caseData.verdict.appealsAndRulings}`,
             onClick={() => {
               setActiveTab('media');
             }}
-            className={`px-2.5 py-1 rounded flex items-center space-x-1.5 transition-colors ${
+            className={`px-2.5 py-1.5 sm:py-1 rounded flex items-center space-x-1.5 transition-colors shrink-0 whitespace-nowrap ${
               activeTab === 'media'
                 ? 'bg-zinc-800 text-amber-400 border border-zinc-700 font-bold'
                 : 'text-zinc-400 hover:text-zinc-200'
@@ -671,7 +671,7 @@ ${caseData.verdict.appealsAndRulings}`,
       </div>
 
       {/* Main Tab Viewport */}
-      <div className="min-h-[540px] flex flex-col bg-[#080b0f] relative overflow-hidden">
+      <div className="min-h-[420px] sm:min-h-[540px] flex flex-col bg-[#080b0f] relative overflow-hidden">
         {/* ================================================================= */}
         {/* TAB 1: INTERACTIVE EVIDENCE PINBOARD CANVAS FOR THIS CASE */}
         {/* ================================================================= */}
@@ -957,7 +957,7 @@ ${caseData.verdict.appealsAndRulings}`,
         {activeTab === 'interviews' && (
           <div className="flex-1 flex flex-col md:flex-row overflow-hidden">
             {/* Interview Reel Sidebar */}
-            <div className="w-full md:w-72 bg-[#0e1116] border-r border-[#262c36] p-3 space-y-2 overflow-y-auto">
+            <div className="w-full md:w-72 max-h-[36%] md:max-h-none shrink-0 md:shrink bg-[#0e1116] border-b md:border-b-0 md:border-r border-[#262c36] p-3 space-y-2 overflow-y-auto">
               <span className="text-[10px] font-mono text-zinc-500 uppercase tracking-widest block mb-2">
                 RECORDED SESSIONS ({caseInterviews.length})
               </span>

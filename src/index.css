@@ -23,7 +23,32 @@
     -webkit-font-smoothing: none;
     -moz-osx-font-smoothing: grayscale;
     overflow-x: hidden;
+    -webkit-text-size-adjust: 100%;
+    overscroll-behavior-y: none;
   }
+
+  button,
+  a,
+  select {
+    touch-action: manipulation;
+  }
+
+  @media (max-width: 767px) {
+    input:not([type="checkbox"]):not([type="radio"]):not([type="color"]):not([type="range"]),
+    select,
+    textarea {
+      font-size: 16px !important;
+    }
+  }
+}
+
+/* Smooth touch-scrollable tab strips on phones */
+.mobile-scroll-tabs {
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.mobile-scroll-tabs::-webkit-scrollbar {
+  display: none;
 }
 
 /* Font classes */

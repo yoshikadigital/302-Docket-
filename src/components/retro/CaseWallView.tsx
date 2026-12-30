@@ -89,15 +89,15 @@ export const CaseWallView: React.FC<CaseWallViewProps> = ({
         </div>
 
         {/* Search */}
-        <div className="flex items-center space-x-2">
-          <div className="flex items-center px-2 py-1 bg-zinc-950 border border-zinc-800 rounded">
-            <Search className="w-3.5 h-3.5 text-zinc-500 mr-1.5" />
+        <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
+          <div className="flex items-center px-2 py-1 bg-zinc-950 border border-zinc-800 rounded flex-1 sm:flex-initial min-w-[140px]">
+            <Search className="w-3.5 h-3.5 text-zinc-500 mr-1.5 shrink-0" />
             <input
               type="text"
               placeholder="Search docket wall..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="bg-transparent text-xs font-mono text-zinc-200 placeholder-zinc-600 focus:outline-none w-36 sm:w-48"
+              className="bg-transparent text-xs font-mono text-zinc-200 placeholder-zinc-600 focus:outline-none w-full sm:w-48"
             />
           </div>
 
@@ -107,7 +107,7 @@ export const CaseWallView: React.FC<CaseWallViewProps> = ({
             onChange={(e) => {
               setSortBy(e.target.value as any);
             }}
-            className="bg-zinc-950 border border-zinc-800 text-zinc-300 text-xs font-mono rounded px-2 py-1 focus:outline-none"
+            className="bg-zinc-950 border border-zinc-800 text-zinc-300 text-xs font-mono rounded px-2 py-1 focus:outline-none max-w-full"
           >
             <option value="caseNumber">ORDER: Docket ID</option>
             <option value="year_desc">ORDER: Newest Year</option>
@@ -118,14 +118,14 @@ export const CaseWallView: React.FC<CaseWallViewProps> = ({
       </div>
 
       {/* Filter Category Pills Bar */}
-      <div className="bg-[#0e1219] border-b border-[#262c38] px-4 py-2 flex flex-wrap gap-1.5 overflow-x-auto text-xs">
+      <div className="bg-[#0e1219] border-b border-[#262c38] px-3 sm:px-4 py-2 flex flex-nowrap sm:flex-wrap gap-1.5 overflow-x-auto mobile-scroll-tabs text-xs shrink-0">
         {categories.map((cat) => (
           <button
             key={cat}
             onClick={() => {
               setSelectedCategory(cat);
             }}
-            className={`px-2.5 py-1 text-[11px] font-mono rounded transition-colors ${
+            className={`px-2.5 py-1 text-[11px] font-mono rounded transition-colors whitespace-nowrap shrink-0 ${
               selectedCategory === cat
                 ? 'bg-amber-950 border border-amber-700 text-amber-300 font-bold'
                 : 'bg-zinc-900 border border-zinc-800 text-zinc-400 hover:text-zinc-200'

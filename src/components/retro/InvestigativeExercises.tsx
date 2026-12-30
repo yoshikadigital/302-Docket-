@@ -41,7 +41,7 @@ export const InvestigativeExercises: React.FC = () => {
   return (
     <div className="flex flex-col md:flex-row h-full bg-[#0a0c10] text-zinc-300 font-tech select-none overflow-hidden">
       {/* Sidebar: Scenario Selector */}
-      <div className="w-full md:w-80 bg-[#0f1217] border-b md:border-b-0 md:border-r border-[#262c36] flex flex-col">
+      <div className="w-full md:w-80 max-h-[36%] md:max-h-none shrink-0 md:shrink bg-[#0f1217] border-b md:border-b-0 md:border-r border-[#262c36] flex flex-col">
         <div className="p-3 border-b border-[#262c36] flex items-center justify-between">
           <div className="flex items-center space-x-1.5 text-xs font-mono text-emerald-400">
             <Award className="w-4 h-4 text-emerald-400" />
@@ -105,7 +105,7 @@ export const InvestigativeExercises: React.FC = () => {
       </div>
 
       {/* Main Simulation Viewport */}
-      <div className="flex-1 overflow-y-auto p-4 sm:p-6 bg-zinc-950">
+      <div className="flex-1 min-h-0 overflow-y-auto p-4 sm:p-6 bg-zinc-950">
         <div className="max-w-3xl mx-auto space-y-6">
           {/* Header */}
           <div className="border-b border-zinc-800 pb-3 flex flex-wrap items-center justify-between gap-2">

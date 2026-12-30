@@ -435,7 +435,7 @@ export const CourtroomSim: React.FC<CourtroomSimProps> = ({
   ];
 
   return (
-    <div className="retro-terminal rounded-lg border-2 border-[#3d475a] bg-[#070a0e] text-zinc-200 font-mono shadow-2xl flex flex-col h-[750px] max-h-[90vh] overflow-hidden">
+    <div className="retro-terminal rounded-lg border-2 border-[#3d475a] bg-[#070a0e] text-zinc-200 font-mono shadow-2xl flex flex-col h-[calc(100dvh-170px)] min-h-[460px] sm:h-[750px] max-h-[90dvh] overflow-hidden">
       {/* 90s OS WINDOW HEADER */}
       <div className="bg-gradient-to-r from-[#18202d] via-[#121924] to-[#0c1017] border-b-2 border-[#2b3545] p-2.5 px-4 flex items-center justify-between shrink-0">
         <div className="flex items-center space-x-2.5">

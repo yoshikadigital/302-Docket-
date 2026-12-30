@@ -273,8 +273,8 @@ export const CustomizeStudioModal: React.FC<CustomizeStudioModalProps> = ({
   const imageCount = nonAvItems.length - pdfCount;
 
   return (
-    <div className="fixed inset-0 z-[9995] bg-black/85 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5">
-      <div className="retro-window w-full max-w-5xl max-h-[92vh] flex flex-col bg-[#0b0e13] border-2 border-emerald-700/80 shadow-2xl overflow-hidden">
+    <div className="fixed inset-0 z-[9995] bg-black/85 backdrop-blur-sm flex items-center justify-center p-2 sm:p-5">
+      <div className="retro-window w-full max-w-5xl max-h-[92dvh] flex flex-col bg-[#0b0e13] border-2 border-emerald-700/80 shadow-2xl overflow-hidden">
         {/* Studio Header */}
         <div className="retro-window-header px-4 py-2.5 flex items-center justify-between gap-3 bg-gradient-to-r from-[#131a22] via-[#0e141b] to-[#131a22]">
           <div className="flex items-center space-x-2.5 min-w-0">

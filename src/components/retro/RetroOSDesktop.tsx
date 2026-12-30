@@ -66,14 +66,14 @@ export const RetroOSDesktop: React.FC<RetroOSDesktopProps> = ({
   };
 
   return (
-    <div>
+    <div className="shrink-0">
       {/* Desktop Quick-Launch Icons Bar */}
-      <div className="bg-[#0e1115] border-b border-[#2d333b] px-4 py-2 flex flex-wrap items-center justify-between gap-3 text-xs font-tech text-zinc-300">
-        <div className="flex items-center space-x-2">
+      <div className="bg-[#0e1115] border-b border-[#2d333b] px-2.5 sm:px-4 py-1.5 sm:py-2 flex items-center justify-between gap-2 sm:gap-3 text-xs font-tech text-zinc-300">
+        <div className="flex items-center space-x-2 min-w-0 shrink">
           <div
             onDoubleClick={() => handleIconClick(onOpenLogin)}
             title={customization.headerBadge}
-            className="px-2 py-0.5 bg-red-950 border border-red-800 text-red-300 font-pixel text-[10px] tracking-wider uppercase cursor-pointer"
+            className="px-2 py-0.5 bg-red-950 border border-red-800 text-red-300 font-pixel text-[9px] sm:text-[10px] tracking-wider uppercase cursor-pointer truncate max-w-[140px] sm:max-w-none"
           >
             {customization.headerBadge || 'THE 302 DOCKET // OS v4.19'}
           </div>
@@ -87,7 +87,7 @@ export const RetroOSDesktop: React.FC<RetroOSDesktopProps> = ({
         </div>
 
         {/* Action icons */}
-        <div className="flex items-center space-x-2 sm:space-x-4">
+        <div className="flex items-center space-x-1.5 sm:space-x-4 overflow-x-auto mobile-scroll-tabs shrink-0 max-w-[65%] sm:max-w-none">
           <button
             onClick={() => handleIconClick(() => onNavigate('home'))}
             className={`px-2.5 py-1 text-xs font-tech flex items-center space-x-1 border ${
@@ -155,25 +155,44 @@ export const RetroOSDesktop: React.FC<RetroOSDesktopProps> = ({
             </button>
           )}
 
+          {/* Mobile Redaction Toggle (since bottom floating bar hides on mobile home taskbar) */}
+          <button
+            type="button"
+            onClick={() => setRevealRedactions((prev) => !prev)}
+            className={`sm:hidden px-2 py-1 text-xs font-tech flex items-center shrink-0 border ${
+              revealRedactions
+                ? 'bg-red-950/60 border-red-700 text-red-300'
+                : 'bg-zinc-900 border-zinc-800 text-zinc-400'
+            }`}
+            title="Toggle redacted classified documents"
+            aria-label="Toggle redactions"
+          >
+            {revealRedactions ? <Eye className="w-3.5 h-3.5" /> : <EyeOff className="w-3.5 h-3.5" />}
+          </button>
+
           {/* Authenticated Investigator Status */}
           {isAuthenticated && (
             <button
               onClick={() => handleIconClick(() => onNavigate('admin'))}
-              className={`px-2.5 py-1 text-xs font-tech flex items-center space-x-1 border ${
+              className={`px-2.5 py-1 text-xs font-tech flex items-center space-x-1 shrink-0 border ${
                 currentView === 'admin'
                   ? 'bg-red-950 border-red-700 text-red-200 font-bold'
                   : 'bg-zinc-900 border-zinc-700 text-red-400 hover:bg-zinc-800'
               }`}
             >
               <Shield className="w-3.5 h-3.5 text-red-400" />
-              <span>CLEARANCE: {user?.username}</span>
+              <span className="hidden sm:inline">CLEARANCE: {user?.username}</span>
             </button>
           )}
         </div>
       </div>
 
       {/* Floating retro CRT/redaction toggles toolbar */}
-      <div className="fixed bottom-3 right-4 z-50 flex items-center space-x-2 bg-zinc-950/90 border border-zinc-700 p-1.5 shadow-2xl rounded-xs text-xs font-tech">
+      <div
+        className={`fixed bottom-[max(0.75rem,env(safe-area-inset-bottom))] right-2.5 sm:right-4 z-50 items-center space-x-1.5 sm:space-x-2 bg-zinc-950/90 border border-zinc-700 p-1 sm:p-1.5 shadow-2xl rounded-xs text-xs font-tech max-w-[calc(100vw-1.25rem)] ${
+          currentView === 'home' ? 'hidden sm:flex' : 'flex'
+        }`}
+      >
         {/* CRT Scanlines Toggle */}
         <button
           onClick={() => {
@@ -213,10 +232,10 @@ export const RetroOSDesktop: React.FC<RetroOSDesktopProps> = ({
           )}
         </button>
 
-        <span className="text-zinc-700">|</span>
+        <span className="hidden sm:inline text-zinc-700">|</span>
 
         {/* Digital Clock */}
-        <div className="text-[11px] font-mono text-zinc-400 px-1.5 flex items-center">
+        <div className="hidden sm:flex text-[11px] font-mono text-zinc-400 px-1.5 items-center">
           <Cpu className="w-3 h-3 mr-1 text-zinc-600" />
           <span>{timeStr}</span>
         </div>

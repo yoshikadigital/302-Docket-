@@ -114,6 +114,19 @@ export const RetroDesktopEnvironment: React.FC<RetroDesktopEnvironmentProps> = (
     return localStorage.getItem('docket_screen_flicker') === 'true';
   });
 
+  // Responsive mobile layout detection (< 768px) — preserves full desktop UX on larger screens
+  const [isMobile, setIsMobile] = useState<boolean>(() =>
+    typeof window !== 'undefined' ? window.matchMedia('(max-width: 767px)').matches : false
+  );
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const mq = window.matchMedia('(max-width: 767px)');
+    const handler = (e: MediaQueryListEvent) => setIsMobile(e.matches);
+    setIsMobile(mq.matches);
+    mq.addEventListener('change', handler);
+    return () => mq.removeEventListener('change', handler);
+  }, []);
+
   // Digital clock
   const [clockStr, setClockStr] = useState('');
 
@@ -627,7 +640,7 @@ export const RetroDesktopEnvironment: React.FC<RetroDesktopEnvironmentProps> = (
       onMouseMove={handleMouseMove}
       onMouseUp={handleMouseUp}
       style={{ backgroundColor: customization.backgroundColor }}
-      className={`relative w-full h-[calc(100vh-42px)] overflow-hidden text-zinc-300 select-none flex flex-col ${
+      className={`relative w-full h-full min-h-0 flex-1 overflow-hidden text-zinc-300 select-none flex flex-col ${
         flickerEnabled ? 'screen-glitch' : ''
       }`}
     >
@@ -637,7 +650,7 @@ export const RetroDesktopEnvironment: React.FC<RetroDesktopEnvironmentProps> = (
           setSelectedIconId(null);
           setStartMenuOpen(false);
         }}
-        className="relative flex-1 p-6 overflow-hidden bg-[radial-gradient(#151b24_1px,transparent_1px)] [background-size:24px_24px] select-none"
+        className="relative flex-1 min-h-0 p-3 md:p-6 overflow-hidden bg-[radial-gradient(#151b24_1px,transparent_1px)] [background-size:24px_24px] select-none"
       >
         {/* Optional Custom Wallpaper Overlay */}
         {customization.wallpaperUrl && (
@@ -699,8 +712,8 @@ export const RetroDesktopEnvironment: React.FC<RetroDesktopEnvironmentProps> = (
           </div>
         )}
 
-        {/* Desktop Quick Controls: Customize & Add Media + Auto-Align */}
-        <div className="absolute top-4 right-4 z-10 flex items-center space-x-2">
+        {/* Desktop Quick Controls: Customize & Files + Auto-Align */}
+        <div className="absolute top-2.5 right-2.5 md:top-4 md:right-4 z-10 flex items-center space-x-2">
           <button
             onClick={(e) => {
               e.stopPropagation();
@@ -717,120 +730,174 @@ export const RetroDesktopEnvironment: React.FC<RetroDesktopEnvironmentProps> = (
             <span className="hidden sm:inline">CUSTOMIZE &amp; FILES</span>
           </button>
 
-          <button
-            onClick={handleResetIconPositions}
-            className="px-2.5 py-1 text-[10px] font-mono bg-zinc-900/80 hover:bg-zinc-800 border border-zinc-700/80 text-zinc-400 hover:text-zinc-200 rounded flex items-center space-x-1.5 shadow-sm transition-colors"
-            title="Auto-align application icons to default grid"
-          >
-            <RotateCcw className="w-3 h-3 text-zinc-400" />
-            <span className="hidden sm:inline">ALIGN APPS</span>
-          </button>
+          {!isMobile && (
+            <button
+              onClick={handleResetIconPositions}
+              className="px-2.5 py-1 text-[10px] font-mono bg-zinc-900/80 hover:bg-zinc-800 border border-zinc-700/80 text-zinc-400 hover:text-zinc-200 rounded flex items-center space-x-1.5 shadow-sm transition-colors"
+              title="Auto-align application icons to default grid"
+            >
+              <RotateCcw className="w-3 h-3 text-zinc-400" />
+              <span className="hidden sm:inline">ALIGN APPS</span>
+            </button>
+          )}
         </div>
 
-        {/* Freely Draggable Desktop Application Shortcuts */}
-        <div className="relative z-10 w-full h-full pointer-events-none">
-          {desktopIcons.map((icon) => {
-            const isSelected = selectedIconId === icon.id;
-            const pos = iconPositions[icon.id] || defaultIconPositions[icon.id] || { x: 24, y: 24 };
-            const isDragging = draggingIconId === icon.id;
-
-            return (
-              <div
-                key={icon.id}
-                onMouseDown={(e) => handleIconMouseDown(e, icon.id)}
-                onClick={(e) => {
-                  e.stopPropagation();
-                  if (!hasMovedIcon) {
+        {/* Desktop Application Shortcuts: clean scrollable 3-col grid on phones, freely draggable canvas on desktop */}
+        {isMobile ? (
+          <div className="relative z-10 w-full h-full overflow-y-auto pt-12 pb-6 px-1 grid grid-cols-3 gap-x-2 gap-y-4 content-start">
+            {desktopIcons.map((icon) => {
+              const isSelected = selectedIconId === icon.id;
+              return (
+                <button
+                  key={icon.id}
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
                     setSelectedIconId(icon.id);
                     icon.onClick();
-                  }
-                }}
-                style={{
-                  position: 'absolute',
-                  left: `${pos.x}px`,
-                  top: `${pos.y}px`,
-                  width: '102px',
-                  zIndex: isDragging ? 50 : 10,
-                  userSelect: 'none',
-                }}
-                className={`pointer-events-auto group flex flex-col items-center justify-center p-2 rounded text-center transition-shadow cursor-grab active:cursor-grabbing ${
-                  isSelected
-                    ? 'bg-amber-950/40 border border-amber-600/70 shadow-[0_0_12px_rgba(251,191,36,0.3)]'
-                    : 'hover:bg-zinc-900/60 border border-transparent hover:border-zinc-800'
-                } ${isDragging ? 'opacity-90 scale-105 shadow-2xl' : ''}`}
-                title="Click to launch, drag to reposition anywhere on desktop"
-              >
-                <div className="p-1 rounded transition-transform group-hover:scale-110 pointer-events-none">
-                  {icon.icon}
-                </div>
-                <span className="text-[11px] font-mono font-bold text-zinc-200 group-hover:text-amber-300 mt-0.5 line-clamp-1 pointer-events-none">
-                  {icon.label}
-                </span>
-                <span className="text-[9px] text-zinc-500 font-mono truncate w-full pointer-events-none">
-                  {icon.sublabel}
-                </span>
-              </div>
-            );
-          })}
-        </div>
+                  }}
+                  className={`flex flex-col items-center justify-start p-2.5 rounded-lg text-center transition-colors min-h-[92px] active:scale-95 ${
+                    isSelected
+                      ? 'bg-amber-950/50 border border-amber-600/70 shadow-[0_0_12px_rgba(251,191,36,0.25)]'
+                      : 'bg-zinc-950/45 border border-zinc-800/60 active:bg-zinc-900/80'
+                  }`}
+                >
+                  <div className="p-1.5 rounded bg-black/30 mb-1">
+                    {icon.icon}
+                  </div>
+                  <span className="text-[11px] font-mono font-bold text-zinc-100 leading-tight line-clamp-1">
+                    {icon.label}
+                  </span>
+                  <span className="text-[9px] text-zinc-400 font-mono leading-tight line-clamp-1 w-full mt-0.5">
+                    {icon.sublabel}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        ) : (
+          <div className="relative z-10 w-full h-full pointer-events-none">
+            {desktopIcons.map((icon) => {
+              const isSelected = selectedIconId === icon.id;
+              const pos = iconPositions[icon.id] || defaultIconPositions[icon.id] || { x: 24, y: 24 };
+              const isDragging = draggingIconId === icon.id;
 
-        {/* Floating Draggable Windows (Preserved in DOM when minimized so background radar & timers keep running) */}
+              return (
+                <div
+                  key={icon.id}
+                  onMouseDown={(e) => handleIconMouseDown(e, icon.id)}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    if (!hasMovedIcon) {
+                      setSelectedIconId(icon.id);
+                      icon.onClick();
+                    }
+                  }}
+                  style={{
+                    position: 'absolute',
+                    left: `${pos.x}px`,
+                    top: `${pos.y}px`,
+                    width: '102px',
+                    zIndex: isDragging ? 50 : 10,
+                    userSelect: 'none',
+                  }}
+                  className={`pointer-events-auto group flex flex-col items-center justify-center p-2 rounded text-center transition-shadow cursor-grab active:cursor-grabbing ${
+                    isSelected
+                      ? 'bg-amber-950/40 border border-amber-600/70 shadow-[0_0_12px_rgba(251,191,36,0.3)]'
+                      : 'hover:bg-zinc-900/60 border border-transparent hover:border-zinc-800'
+                  } ${isDragging ? 'opacity-90 scale-105 shadow-2xl' : ''}`}
+                  title="Click to launch, drag to reposition anywhere on desktop"
+                >
+                  <div className="p-1 rounded transition-transform group-hover:scale-110 pointer-events-none">
+                    {icon.icon}
+                  </div>
+                  <span className="text-[11px] font-mono font-bold text-zinc-200 group-hover:text-amber-300 mt-0.5 line-clamp-1 pointer-events-none">
+                    {icon.label}
+                  </span>
+                  <span className="text-[9px] text-zinc-500 font-mono truncate w-full pointer-events-none">
+                    {icon.sublabel}
+                  </span>
+                </div>
+              );
+            })}
+          </div>
+        )}
+
+        {/* Floating Draggable Windows (Auto-docked full-bleed on phones; preserved in DOM when minimized) */}
         {windows.map((win) => {
           if (!win.isOpen) return null;
+          const docked = isMobile;
 
           return (
             <div
               key={win.id}
               onClick={() => bringToFront(win.id)}
-              style={{
-                position: win.isMaximized ? 'fixed' : 'absolute',
-                left: win.isMaximized ? 0 : `${win.x}px`,
-                top: win.isMaximized ? 0 : `${win.y}px`,
-                width: win.isMaximized ? '100vw' : `${win.width}px`,
-                height: win.isMaximized ? 'calc(100vh - 40px)' : `${win.height}px`,
-                zIndex: win.zIndex,
-                display: win.isMinimized ? 'none' : 'flex',
-              }}
-              className="flex flex-col bg-[#101318] border-2 border-[#2f3744] shadow-2xl rounded overflow-hidden"
+              style={
+                docked
+                  ? {
+                      position: 'absolute',
+                      inset: 0,
+                      width: '100%',
+                      height: '100%',
+                      zIndex: win.zIndex,
+                      display: win.isMinimized ? 'none' : 'flex',
+                    }
+                  : {
+                      position: win.isMaximized ? 'fixed' : 'absolute',
+                      left: win.isMaximized ? 0 : `${win.x}px`,
+                      top: win.isMaximized ? 0 : `${win.y}px`,
+                      width: win.isMaximized ? '100vw' : `${win.width}px`,
+                      height: win.isMaximized ? 'calc(100dvh - 40px)' : `${win.height}px`,
+                      zIndex: win.zIndex,
+                      display: win.isMinimized ? 'none' : 'flex',
+                    }
+              }
+              className={`flex flex-col bg-[#101318] shadow-2xl overflow-hidden ${
+                docked ? 'border-b border-[#2f3744] rounded-none' : 'border-2 border-[#2f3744] rounded'
+              }`}
             >
               {/* Retro Window Title Bar */}
               <div
-                onMouseDown={(e) => handleWindowHeaderMouseDown(e, win.id)}
-                className={`flex items-center justify-between px-3 py-1.5 border-b border-[#2f3744] select-none cursor-grab active:cursor-grabbing ${
+                onMouseDown={docked ? undefined : (e) => handleWindowHeaderMouseDown(e, win.id)}
+                className={`flex items-center justify-between px-3 py-2 md:py-1.5 border-b border-[#2f3744] select-none shrink-0 ${
+                  docked ? '' : 'cursor-grab active:cursor-grabbing'
+                } ${
                   win.zIndex === topZ
                     ? 'bg-gradient-to-r from-[#202733] via-[#1a202c] to-[#121620] text-zinc-100'
                     : 'bg-[#151921] text-zinc-400'
                 }`}
               >
-                <div className="flex items-center space-x-2 truncate">
+                <div className="flex items-center space-x-2 min-w-0 truncate">
                   {win.icon}
                   <span className="text-xs font-mono font-bold truncate">
                     {win.title}
                   </span>
                 </div>
 
-                {/* Window Control Buttons: Minimise, Maximise, Close */}
-                <div className="flex items-center space-x-1 shrink-0">
+                {/* Window Control Buttons: Minimise, Maximise (desktop), Close */}
+                <div className="flex items-center space-x-1.5 md:space-x-1 shrink-0 ml-2">
                   <button
                     onClick={(e) => minimizeWindow(win.id, e)}
-                    className="p-1 text-zinc-400 hover:text-zinc-100 bg-[#1e2430] hover:bg-zinc-700 border border-zinc-700 rounded text-xs"
+                    className="p-1.5 md:p-1 text-zinc-400 hover:text-zinc-100 bg-[#1e2430] hover:bg-zinc-700 border border-zinc-700 rounded text-xs"
                     title="Minimise"
                   >
-                    <Minus className="w-3 h-3" />
+                    <Minus className="w-3.5 h-3.5 md:w-3 md:h-3" />
                   </button>
-                  <button
-                    onClick={(e) => toggleMaximizeWindow(win.id, e)}
-                    className="p-1 text-zinc-400 hover:text-zinc-100 bg-[#1e2430] hover:bg-zinc-700 border border-zinc-700 rounded text-xs"
-                    title="Maximise / Restore"
-                  >
-                    {win.isMaximized ? <Copy className="w-3 h-3" /> : <Square className="w-3 h-3" />}
-                  </button>
+                  {!docked && (
+                    <button
+                      onClick={(e) => toggleMaximizeWindow(win.id, e)}
+                      className="p-1 text-zinc-400 hover:text-zinc-100 bg-[#1e2430] hover:bg-zinc-700 border border-zinc-700 rounded text-xs"
+                      title="Maximise / Restore"
+                    >
+                      {win.isMaximized ? <Copy className="w-3 h-3" /> : <Square className="w-3 h-3" />}
+                    </button>
+                  )}
                   <button
                     onClick={() => closeWindow(win.id)}
-                    className="p-1 text-red-300 hover:text-white bg-red-950 hover:bg-red-800 border border-red-700 rounded text-xs"
+                    className="p-1.5 md:p-1 text-red-300 hover:text-white bg-red-950 hover:bg-red-800 border border-red-700 rounded text-xs"
                     title="Close"
                   >
-                    <X className="w-3 h-3" />
+                    <X className="w-3.5 h-3.5 md:w-3 md:h-3" />
                   </button>
                 </div>
               </div>
@@ -887,7 +954,7 @@ export const RetroDesktopEnvironment: React.FC<RetroDesktopEnvironmentProps> = (
                   <div className="h-full overflow-y-auto bg-[#06080b] p-3 sm:p-5 space-y-4">
                     {/* Case Switcher Banner inside Trial Simulator */}
                     <div className="p-3 bg-[#0a0d13] border border-red-900/60 rounded flex flex-wrap items-center justify-between gap-3 text-xs font-mono">
-                      <div className="flex items-center space-x-2">
+                      <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
                         <span className="font-pixel text-[10px] text-red-400 uppercase font-bold">
                           PROSECUTE INVESTIGATION:
                         </span>
@@ -896,7 +963,7 @@ export const RetroDesktopEnvironment: React.FC<RetroDesktopEnvironmentProps> = (
                           onChange={(e) => {
                             setTrialSimCaseSlug(e.target.value);
                           }}
-                          className="bg-black border border-zinc-700 text-zinc-200 px-3 py-1.5 rounded text-xs font-mono focus:border-red-500 focus:outline-none"
+                          className="w-full sm:w-auto max-w-full bg-black border border-zinc-700 text-zinc-200 px-3 py-1.5 rounded text-xs font-mono focus:border-red-500 focus:outline-none"
                         >
                           {cases.map((c) => (
                             <option key={c.slug} value={c.slug}>
@@ -943,7 +1010,7 @@ export const RetroDesktopEnvironment: React.FC<RetroDesktopEnvironmentProps> = (
           if (!geoWin?.isOpen || !geoWin?.isMinimized) return null;
 
           return (
-            <div className="absolute bottom-4 right-4 z-40 bg-[#080d12]/95 border-2 border-emerald-500/80 rounded-lg shadow-[0_0_25px_rgba(16,185,129,0.35)] p-3 w-80 font-mono text-xs backdrop-blur animate-in fade-in slide-in-from-bottom-2">
+            <div className="absolute bottom-3 left-3 right-3 sm:left-auto sm:right-4 sm:bottom-4 z-40 bg-[#080d12]/95 border-2 border-emerald-500/80 rounded-lg shadow-[0_0_25px_rgba(16,185,129,0.35)] p-3 sm:w-80 font-mono text-xs backdrop-blur animate-in fade-in slide-in-from-bottom-2">
               <div className="flex items-center justify-between pb-2 border-b border-emerald-900/60 mb-2">
                 <div className="flex items-center space-x-2">
                   <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping" />
@@ -1051,11 +1118,11 @@ export const RetroDesktopEnvironment: React.FC<RetroDesktopEnvironmentProps> = (
       </div>
 
       {/* Retro Windows Taskbar (Bottom of Desktop) */}
-      <div className="h-10 bg-[#12161f] border-t-2 border-[#2b3342] px-2 flex items-center justify-between z-[9000] select-none text-xs font-mono">
+      <div className="shrink-0 min-h-[44px] md:h-10 bg-[#12161f] border-t-2 border-[#2b3342] px-2 pt-1 pb-[max(0.25rem,env(safe-area-inset-bottom))] md:py-0 flex items-center justify-between z-[9000] select-none text-xs font-mono">
         {/* Left: Start Button & Active Running Tasks */}
-        <div className="flex items-center space-x-1.5 overflow-x-auto flex-1 mr-2">
+        <div className="flex items-center space-x-1.5 overflow-x-auto mobile-scroll-tabs flex-1 min-w-0 mr-2">
           {/* Start Menu Button */}
-          <div className="relative">
+          <div className="relative shrink-0">
             <button
               onClick={(e) => {
                 e.stopPropagation();
@@ -1075,7 +1142,7 @@ export const RetroDesktopEnvironment: React.FC<RetroDesktopEnvironmentProps> = (
             {startMenuOpen && (
               <div
                 onClick={(e) => e.stopPropagation()}
-                className="absolute bottom-11 left-0 w-64 bg-[#141821] border-2 border-[#3d475a] rounded shadow-2xl p-1.5 z-[9999] space-y-1 font-mono text-xs"
+                className="fixed bottom-[calc(48px+env(safe-area-inset-bottom))] left-2 md:absolute md:bottom-11 md:left-0 w-[min(17rem,calc(100vw-1rem))] md:w-64 max-h-[calc(100dvh-110px)] overflow-y-auto bg-[#141821] border-2 border-[#3d475a] rounded shadow-2xl p-1.5 z-[9999] space-y-1 font-mono text-xs"
               >
                 <div className="p-2 bg-gradient-to-r from-red-950 to-zinc-900 border-b border-zinc-800 text-zinc-200 font-pixel text-[10px] tracking-wider mb-1">
                   THE 302 DOCKET // SYSTEM MENU

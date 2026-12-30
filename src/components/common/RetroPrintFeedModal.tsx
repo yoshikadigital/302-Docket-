@@ -570,7 +570,7 @@ export const RetroPrintFeedModal: React.FC<RetroPrintFeedModalProps> = ({
         aria-modal="true"
         aria-label="Physical Docket Document Feed Printer"
       >
-        <div className="w-full max-w-4xl bg-[#0d1014] border-2 border-[#353d49] shadow-[0_24px_80px_rgba(0,0,0,0.9)] flex flex-col max-h-[90vh] overflow-hidden">
+        <div className="w-full max-w-4xl bg-[#0d1014] border-2 border-[#353d49] shadow-[0_24px_80px_rgba(0,0,0,0.9)] flex flex-col max-h-[90dvh] overflow-hidden">
           {/* Minimalist Retro Printer Chassis Header */}
           <div className="bg-[#161b22] border-b-2 border-[#2d333b] px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center space-x-3">
