@@ -39,6 +39,13 @@ app.get('/api/health', (_req, res) => {
   res.json({ status: 'active', archive: 'THE 302 ARCHIVE', timestamp: new Date().toISOString() });
 });
 
+// Google Search Console site verification
+app.get('/googleeb50e55196530efe.html', (_req, res) => {
+  res
+    .type('text/html')
+    .sendFile(path.resolve(process.cwd(), 'public/assets/aistudio/googleeb50e55196530efe_d519a75e.html'));
+});
+
 // Vite Middleware in dev or static files in production
 if (!isProduction) {
   const { createServer: createViteServer } = await import('vite');
